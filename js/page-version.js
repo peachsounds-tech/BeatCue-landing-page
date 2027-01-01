@@ -32,13 +32,16 @@
 
     // null means this URL is a sublink and must reuse the landing version.
     // /v2 is the no-creator page (the former 2.0.8 side of the creator test).
+    // / serves that same v2 page but reports 2.1.0, so root traffic stays
+    // separable from visitors who open /v2 directly.
     function versionForLanding(p) {
+        if (p === '/v7') return '7.0.0';
         if (p === '/v6') return '6.0.0';
         if (p === '/v5') return '5.1.0';
         if (p === '/v4') return '4.0.1';
         if (p === '/v2') return '2.0.8';
         if (p === '/v3') return '3.0.0';
-        if (p === '/') return '1.3.0';
+        if (p === '/') return '2.1.0';
         return null;
     }
 
